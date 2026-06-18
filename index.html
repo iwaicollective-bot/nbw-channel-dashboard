@@ -152,6 +152,20 @@ main{max-width:1100px;margin:0 auto;padding:24px 24px 60px}
 .kw-tag{font-size:11px;padding:3px 8px;border-radius:10px;background:var(--green-light);color:var(--green-dark);font-weight:500;cursor:pointer;transition:background .1s}
 .kw-tag:hover{background:var(--green);color:#fff}
 
+/* LOCK SCREEN */
+#lockScreen{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,#2A4A3A 100%);display:flex;align-items:center;justify-content:center;z-index:9999}
+.lock-box{background:#fff;border-radius:16px;padding:48px 40px;text-align:center;width:360px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.lock-logo{font-size:32px;margin-bottom:10px}
+.lock-title{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.lock-sub{font-size:12px;color:var(--gray);margin-bottom:28px}
+.lock-input{width:100%;background:#F7F8FA;border:2px solid var(--border);color:var(--navy);font-size:22px;text-align:center;letter-spacing:6px;padding:12px;border-radius:8px;margin-bottom:12px;outline:none;transition:border-color .2s}
+.lock-input:focus{border-color:var(--green)}
+.lock-btn{width:100%;background:var(--green);color:#fff;border:none;padding:12px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.lock-btn:hover{opacity:.85}
+.lock-err{color:#EF4444;font-size:12px;margin-top:8px;display:none}
+/* LOGOUT */
+.btn-logout{background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-logout:hover{background:rgba(255,255,255,.1);color:#fff}
 /* TOAST */
 #toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:12px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s ease;max-width:300px}
 #toast.show{transform:translateY(0);opacity:1}
@@ -163,6 +177,19 @@ main{max-width:1100px;margin:0 auto;padding:24px 24px 60px}
 </head>
 <body>
 
+<!-- ロック画面 -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-logo">🌿</div>
+    <div class="lock-title">気持ちいいを科学するNBW</div>
+    <div class="lock-sub">企画管理ダッシュボード（内部向け）</div>
+    <input type="password" class="lock-input" id="pwInput" placeholder="••••••" maxlength="30" autofocus>
+    <button class="lock-btn" onclick="unlock()">ログイン</button>
+    <div class="lock-err" id="pwErr">パスワードが違います</div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
 <header>
   <div class="h-inner">
     <div class="h-brand">
@@ -176,6 +203,7 @@ main{max-width:1100px;margin:0 auto;padding:24px 24px 60px}
       <div class="chip">👤 吉田 雅人</div>
       <div class="chip">👤 豊田 玲子</div>
       <button class="btn-refresh" id="refreshBtn" onclick="refreshContent()">＋ 企画を追加</button>
+      <button class="btn-logout" onclick="logout()">ログアウト</button>
     </div>
   </div>
 </header>
@@ -325,8 +353,6 @@ const SOURCES_BY_SERIES = {
     {tag:"整体理論", name:"野口晴哉『整体入門』", detail:"「鍛えるより、整える」という整体観の理論的根拠。"},
     {tag:"スポーツ科学", name:"中野ジェームズ修一『世界一伸びるストレッチ』", detail:"柔軟性と筋緊張の関係。「緩める」アプローチの科学的裏付けとして参照。"},
   ],
-};
-
   F: [
     {tag:"筋膜研究", name:"Schleip et al.『Fascia: The Tensional Network of the Human Body』(2012)", detail:"ファシア（筋膜）の張力ネットワークと身体機能への影響。筋膜リリースの科学的根拠と限界を示す国際的標準テキスト。"},
     {tag:"整体理論", name:"野口晴哉『整体入門』", detail:"体のタイプ別に「どこを動かすと全身が整うか」という観点。筋膜ケアにも体タイプの個別性が必要という根拠。"},
@@ -334,6 +360,8 @@ const SOURCES_BY_SERIES = {
     {tag:"身体個性学", name:"吉田雅人「体タイプ別の筋膜アプローチ」（独自理論）", detail:"体タイプによって筋膜の張力の方向性が異なり、リリースの方向も変える必要があるという実践的知見。"},
     {tag:"スポーツ科学", name:"Myers『Anatomy Trains』(2014)", detail:"筋膜経線の概念。体全体をつなぐ筋膜の走行ラインと、なぜ局所ケアだけでは不十分かの解説。"},
   ],
+};
+
 // ===== 台本詳細コンテンツ =====
 const SCRIPT_CONTENT = {
   "A-1": {
@@ -877,12 +905,38 @@ window.addEventListener('scroll', () => {
   document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
 });
 
+// ===== AUTH =====
+const PASSWORD = 'NBW609';
+function unlock() {
+  const v = document.getElementById('pwInput').value;
+  if (v === PASSWORD) {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    init();
+  } else {
+    const e = document.getElementById('pwErr');
+    e.style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    setTimeout(() => { e.style.display = 'none'; }, 2500);
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+function logout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('lockScreen').style.display = 'flex';
+  document.getElementById('pwInput').value = '';
+}
+
 // ===== INIT =====
-updateStats();
-renderPriority();
-renderOverview();
-renderSeriesTabs();
-renderSeriesContent();
+function init() {
+  updateStats();
+  renderPriority();
+  renderOverview();
+  renderSeriesTabs();
+  renderSeriesContent();
+}
 </script>
+</div>
 </body>
 </html>
