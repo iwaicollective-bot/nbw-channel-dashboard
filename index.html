@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>気持ちいいを科学するNBWチャンネル — 企画管理</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1A7A4A;
+    --green-dark: #0F5733;
+    --green-light: #E8F5EE;
+    --navy: #1C2D40;
+    --accent: #F0A500;
+    --accent-light: #FFF8E7;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --white: #FFFFFF;
+    --border: #E5E7EB;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+    --radius: 12px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: #F7F8FA;
+    color: #1C2D40;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #2A4A3A 100%);
+    color: white;
+    padding: 0 24px;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-brand { display: flex; align-items: center; gap: 14px; }
+  .header-logo {
+    width: 48px; height: 48px;
+    background: var(--green);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .header-title { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .header-sub { font-size: 12px; opacity: .7; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .host-chip {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .btn-refresh {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .btn-refresh:hover { opacity: .85; }
+  .btn-refresh:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* ===== TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--navy);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s ease;
+    max-width: 320px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.success { border-left: 4px solid #22C55E; }
+  #toast.error { border-left: 4px solid #EF4444; }
+
+  /* ===== NAV TABS ===== */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    color: var(--gray);
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .nav-btn:hover { color: var(--navy); }
+  .nav-btn.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ===== MAIN ===== */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+
+  /* ===== DASHBOARD ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: var(--green); }
+  .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  .priority-section { margin-bottom: 28px; }
+  .section-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-heading::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--green);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .priority-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .priority-card {
+    background: var(--white);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+  }
+  .priority-badge {
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .priority-card-num {
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+  .priority-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .priority-card-reason {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ===== CONCEPT ===== */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) { .concept-grid { grid-template-columns: 1fr; } }
+
+  .concept-box {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .concept-box-title { font-size: 11px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .concept-box-body { font-size: 13px; line-height: 1.6; color: var(--navy); }
+
+  .host-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) { .host-grid { grid-template-columns: 1fr; } }
+
+  .host-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .host-name { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .host-name-kana { font-size: 11px; color: var(--gray); margin-bottom: 10px; }
+  .host-bg { font-size: 12px; color: var(--green-dark); font-weight: 600; margin-bottom: 8px; }
+  .host-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+  .host-strength {
+    margin-top: 10px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #7A5200;
+    font-weight: 600;
+  }
+  .host-strength::before { content: "💪 強み: "; }
+
+  /* ===== SERIES PANEL ===== */
+  .series-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .series-tab-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    color: var(--gray);
+  }
+  .series-tab-btn:hover { border-color: var(--green); color: var(--green); }
+  .series-tab-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .series-detail { display: none; }
+  .series-detail.active { display: block; }
+
+  .series-header {
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: white;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .series-header-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .series-header-desc { font-size: 13px; opacity: .85; line-height: 1.6; max-width: 600px; }
+  .series-header-strategy {
+    background: rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    min-width: 200px;
+  }
+  .series-header-strategy strong { display: block; margin-bottom: 4px; opacity: .8; }
+
+  .priority-stars {
+    display: flex;
+    gap: 2px;
+    margin-top: 4px;
+  }
+  .star { font-size: 14px; }
+
+  .episode-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .episode-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: box-shadow .15s;
+    cursor: pointer;
+  }
+  .episode-card:hover { box-shadow: var(--shadow); }
+  .episode-card.priority-ep { border-left: 4px solid var(--accent); }
+
+  .ep-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray);
+    min-width: 36px;
+    padding-top: 2px;
+  }
+  .ep-body { flex: 1; }
+  .ep-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 5px; line-height: 1.4; }
+  .ep-concept { font-size: 12px; color: var(--gray); line-height: 1.5; margin-bottom: 8px; }
+  .ep-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ep-host {
+    font-size: 11px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .ep-status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .15s;
+  }
+  .ep-status.planned { background: #F3F4F6; color: #6B7280; }
+  .ep-status.recording { background: #FEF3C7; color: #92400E; }
+  .ep-status.published { background: #D1FAE5; color: #065F46; }
+
+  .ep-tag {
+    font-size: 10px;
+    background: #EDE9FE;
+    color: #5B21B6;
+    padding: 2px 7px;
+    border-radius: 8px;
+  }
+
+  /* ===== SCRIPT TOOL ===== */
+  .script-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .form-select, .form-input {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--navy);
+    font-family: inherit;
+    transition: border-color .15s;
+  }
+  .form-select:focus, .form-input:focus {
+    outline: none;
+    border-color: var(--green);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .btn-generate {
+    padding: 12px 28px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s;
+    align-self: flex-start;
+  }
+  .btn-generate:hover { background: var(--green-dark); }
+
+  .script-output {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: none;
+  }
+  .script-output.visible { display: block; }
+  .script-section { margin-bottom: 20px; }
+  .script-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--green-light);
+  }
+  .script-block {
+    background: var(--gray-light);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--navy);
+    white-space: pre-wrap;
+  }
+  .script-time {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* ===== KEYWORD TOOL ===== */
+  .keyword-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .keyword-category {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .kw-cat-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .kw-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kw-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .1s;
+  }
+  .kw-tag:hover { background: var(--green); color: white; }
+
+  /* ===== SCROLL TO TOP ===== */
+  #scrollTop {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 40px; height: 40px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+  #scrollTop.show { display: flex; }
+
+  .badge-first { display: inline-block; font-size: 10px; background: var(--accent); color: white; padding: 1px 7px; border-radius: 8px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+
+  .theory-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .theory-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  .theory-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  .theory-table tr:last-child td { border-bottom: none; }
+  .theory-table tr:hover td { background: var(--gray-light); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">🌿</div>
+      <div>
+        <div class="header-title">気持ちいいを科学するNBWチャンネル</div>
+        <div class="header-sub">〜 体の使い方の新しい視点と理論 〜 企画管理ダッシュボード</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="host-chip">👤 吉田 雅人</div>
+      <div class="host-chip">👤 豊田 玲子</div>
+      <button class="btn-refresh" id="refreshBtn" onclick="refreshContent()">＋ 企画を追加</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="switchTab('dashboard')">📊 ダッシュボード</button>
+    <button class="nav-btn" onclick="switchTab('series')">📂 シリーズ一覧</button>
+    <button class="nav-btn" onclick="switchTab('script')">📝 台本設計</button>
+    <button class="nav-btn" onclick="switchTab('concept')">💡 チャンネルコンセプト</button>
+    <button class="nav-btn" onclick="switchTab('keywords')">🔍 キーワード</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="tab-dashboard" class="tab-panel active">
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card"><div class="stat-num">39</div><div class="stat-label">総企画数</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">シリーズ数</div></div>
+      <div class="stat-card"><div class="stat-num" id="plannedCount">39</div><div class="stat-label">企画中</div></div>
+      <div class="stat-card"><div class="stat-num" id="recordingCount">0</div><div class="stat-label">撮影済</div></div>
+      <div class="stat-card"><div class="stat-num" id="publishedCount">0</div><div class="stat-label">公開済</div></div>
+    </div>
+
+    <div class="priority-section">
+      <div class="section-heading">最初に撮るべき3本</div>
+      <div class="priority-cards">
+        <div class="priority-card">
+          <div class="priority-badge">第1本目 — チャンネルの入口</div>
+          <div style="margin-top:6px">
+            <div class="priority-card-num">シリーズA #1</div>
+            <div class="priority-card-title">あなたの体、何タイプ？「身体個性」診断でわかる体の動かし方</div>
+            <div class="priority-card-reason">すべての後続動画の前提知識となり、全動画への導線になる。診断という参加型要素でコメント数も増加しやすい。このチャンネルに来た視聴者が必ず見る「はじめの1本」に育てる。</div>
+          </div>
+        </div>
+        <div class="priority-card">
+          <div class="priority-badge">第2本目 — 初動バズ</div>
+          <div style="margin-top:6px">
+            <div class="priority-card-num">シリーズA #2</div>
+            <div class="priority-card-title">「肩こりの人」は肩を揉んではいけない——体タイプ別・本当の原因</div>
+            <div class="priority-card-reason">「肩こり」は日本最大級の検索ワード。逆説タイトルでクリック率を高めながら、体タイプ理論の導入として機能する。初期の再生数と登録者数を一気に確保する起爆剤。</div>
+          </div>
+        </div>
+        <div class="priority-card">
+          <div class="priority-badge">第3本目 — チャンネルの人格</div>
+          <div style="margin-top:6px">
+            <div class="priority-card-num">シリーズE #1</div>
+            <div class="priority-card-title">元トップアスリート2人が本音で話す「筋トレ、実はやりすぎた」</div>
+            <div class="priority-card-reason">2人の信頼性・共感性・人間味を一度に伝えられる動画。「このチャンネルが信頼できる理由」を視聴者が感じる体験になる。初期登録者が「このチャンネルから離れられない」と思う感情的フック。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading">シリーズ別 優先度</div>
+    <div id="seriesOverview"></div>
+  </div>
+
+  <!-- ===== SERIES ===== -->
+  <div id="tab-series" class="tab-panel">
+    <div class="series-tabs" id="seriesTabs"></div>
+    <div id="seriesContent"></div>
+  </div>
+
+  <!-- ===== SCRIPT ===== -->
+  <div id="tab-script" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📝 台本構成アウトライン設計</div>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:16px;">エピソードを選ぶと30分尺の台本構成アウトラインを自動生成します。</p>
+      <div class="script-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">シリーズ</label>
+            <select class="form-select" id="scriptSeries" onchange="updateScriptEpisodes()">
+              <option value="">シリーズを選択...</option>
+              <option value="A">シリーズA — 看板（体タイプ×部位別）</option>
+              <option value="B">シリーズB — アスリートパフォーマンス</option>
+              <option value="C">シリーズC — 一般向け日常不調</option>
+              <option value="D">シリーズD — 理論系譜</option>
+              <option value="E">シリーズE — 対談・検証バズ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">エピソード</label>
+            <select class="form-select" id="scriptEpisode">
+              <option value="">先にシリーズを選択...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">想定視聴者（任意）</label>
+          <input class="form-input" id="scriptAudience" type="text" placeholder="例：30代女性・デスクワーカー、肩こりに悩む人" />
+        </div>
+        <button class="btn-generate" onclick="generateScript()">🎬 台本構成を生成</button>
+      </div>
+    </div>
+    <div class="script-output" id="scriptOutput"></div>
+  </div>
+
+  <!-- ===== CONCEPT ===== -->
+  <div id="tab-concept" class="tab-panel">
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">チャンネルコンセプト</div>
+      <div class="concept-grid">
+        <div class="concept-box">
+          <div class="concept-box-title">核心コンセプト</div>
+          <div class="concept-box-body">体の不調を抱える一般の人からトップアスリートまで、すべての人に通じる<strong>「体の使い方の真実」</strong>を届けるチャンネル。<br><br>2人の講師がまったく異なるルートを経て、同じ結論にたどり着いているという事実そのものが最大の独自性。</div>
+        </div>
+        <div class="concept-box">
+          <div class="concept-box-title">コアメッセージ</div>
+          <div class="concept-box-body">
+            ✦ 鍛えるより、<strong>緩める</strong><br>
+            ✦ 矯正するより、<strong>その人らしく動く</strong><br>
+            ✦ 体は正しく使えば「<strong>気持ちいい</strong>」と感じるようにできている<br>
+            ✦ すべての人に「<strong>体の個性</strong>」があり、それに合った動き方がある
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">講師プロフィール</div>
+      <div class="host-grid">
+        <div class="host-card">
+          <div class="host-name">吉田 雅人</div>
+          <div class="host-name-kana">よしだ まさと</div>
+          <div class="host-bg">元テニスプレイヤー / 身体個性学 創案者</div>
+          <div class="host-desc">野口整体・体癖論をもとに独自の「身体個性学」を体系化。体の使い方の特徴を10タイプに分類し、個人に最適な動き方を診断する手法を確立。</div>
+          <div class="host-strength">スポーツ経験者ならではの実感×整体理論の融合による圧倒的な説得力</div>
+        </div>
+        <div class="host-card">
+          <div class="host-name">豊田 玲子</div>
+          <div class="host-name-kana">とよだ れいこ</div>
+          <div class="host-bg">元ビーチバレー選手 / ボディフィットネス日本代表</div>
+          <div class="host-desc">ガチガチの筋トレで体の不調を経験し、メソッドを根本から見直し。鍛える・緊張させるより「緩める・広げる」ことで体が喜ぶことを実証。</div>
+          <div class="host-strength">トップアスリートとしての実体験による説得力と女性視点からの共感力</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">身体個性学の理論系譜</div>
+      <table class="theory-table">
+        <thead>
+          <tr><th>段階</th><th>理論・人物</th><th>概要</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>源流①</strong></td>
+            <td>野口整体（野口晴哉）</td>
+            <td>昭和中期に体系化された「活元運動」「体癖論」。人それぞれに固有の「体のくせ」があり、それが健康・性格・反応パターンに影響するという思想</td>
+          </tr>
+          <tr>
+            <td><strong>源流②</strong></td>
+            <td>体癖論（10〜12種類）</td>
+            <td>体の重心の偏り方・動き方のクセを類型化した理論。腰椎の傾き・骨盤の動き・感受性の方向性などで分類される</td>
+          </tr>
+          <tr>
+            <td><strong>発展</strong></td>
+            <td>吉田雅人による再解釈と体系化</td>
+            <td>スポーツ科学・運動生理学・実際の指導経験を通じ、体癖論を現代の体の使い方指導に応用できるよう独自に再構築</td>
+          </tr>
+          <tr>
+            <td><strong>到達点</strong></td>
+            <td>身体個性学（10タイプ診断）</td>
+            <td>体癖の枠組みを継承しつつ「どう動くと気持ちいいか」「どう動くとパフォーマンスが上がるか」という実践的な診断・指導体系へ昇華</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== KEYWORDS ===== -->
+  <div id="tab-keywords" class="tab-panel">
+    <div class="card">
+      <div class="card-title">🔍 タイトルキーワード一覧</div>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:16px;">タグをクリックすると関連エピソードをハイライト表示します。</p>
+      <div class="keyword-grid">
+        <div class="keyword-category">
+          <div class="kw-cat-title">🩺 不調系</div>
+          <div class="kw-tags">
+            <span class="kw-tag">肩こり</span><span class="kw-tag">腰痛</span><span class="kw-tag">膝痛</span>
+            <span class="kw-tag">股関節</span><span class="kw-tag">骨盤</span><span class="kw-tag">首こり</span>
+            <span class="kw-tag">疲れ</span><span class="kw-tag">姿勢</span><span class="kw-tag">冷え性</span>
+            <span class="kw-tag">睡眠</span>
+          </div>
+        </div>
+        <div class="keyword-category">
+          <div class="kw-cat-title">⚡ パフォーマンス系</div>
+          <div class="kw-tags">
+            <span class="kw-tag">ジャンプ力</span><span class="kw-tag">スイング</span><span class="kw-tag">体幹</span>
+            <span class="kw-tag">柔軟性</span><span class="kw-tag">可動域</span><span class="kw-tag">スプリント</span>
+            <span class="kw-tag">投球</span>
+          </div>
+        </div>
+        <div class="keyword-category">
+          <div class="kw-cat-title">🎯 行動誘発フック</div>
+          <div class="kw-tags">
+            <span class="kw-tag">やめたら治った</span><span class="kw-tag">実は○○じゃない</span>
+            <span class="kw-tag">9割が知らない</span><span class="kw-tag">トップ選手がたどり着いた</span>
+          </div>
+        </div>
+        <div class="keyword-category">
+          <div class="kw-cat-title">🧠 身体個性学ワード</div>
+          <div class="kw-tags">
+            <span class="kw-tag">体タイプ</span><span class="kw-tag">体の個性</span><span class="kw-tag">身体個性</span>
+            <span class="kw-tag">体の使い方</span><span class="kw-tag">緩める</span><span class="kw-tag">気持ちいい動き</span>
+            <span class="kw-tag">体癖</span><span class="kw-tag">体壁</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div id="toast"></div>
+
+<script>
+// ===== EMBEDDED DATA =====
+const EMBEDDED_EPISODES = [{"id":"A-1","series":"A","number":1,"title":"あなたの体、何タイプ？「身体個性」診断でわかる体の動かし方","concept":"10タイプ診断のデモ＆自己診断法を公開。入口動画として全シリーズへの導線をつくる","host":"吉田","status":"planned","isPriority":true,"tags":["診断","体タイプ","入口動画"]},{"id":"A-2","series":"A","number":2,"title":"「肩こりの人」は肩を揉んではいけない——体タイプ別・本当の原因","concept":"肩こりの根本は体全体の連動パターン。タイプ別に原因が異なることを解説","host":"吉田+豊田","status":"planned","isPriority":true,"tags":["肩こり","体タイプ","逆説タイトル"]},{"id":"A-3","series":"A","number":3,"title":"腰痛持ちの9割がやっているストレッチの間違い","concept":"体タイプと可動域の関係。合わないストレッチが腰痛を長引かせるメカニズム","host":"豊田+吉田","status":"planned","isPriority":false,"tags":["腰痛","ストレッチ","体タイプ"]},{"id":"A-4","series":"A","number":4,"title":"骨盤が歪む人と歪まない人——体タイプが決める骨盤の動き","concept":"骨盤の動き方はタイプによって根本的に異なる。矯正前に知るべきこと","host":"吉田","status":"planned","isPriority":false,"tags":["骨盤","歪み","体タイプ"]},{"id":"A-5","series":"A","number":5,"title":"股関節が硬い人は「股関節」を鍛えていない人——緩めることの科学","concept":"硬さの原因は筋力不足ではなく過緊張。豊田さんの体験談を軸に展開","host":"豊田","status":"planned","isPriority":false,"tags":["股関節","柔軟性","緩める"]},{"id":"A-6","series":"A","number":6,"title":"首こりは首の問題ではない——体全体の連動を知れば首は自然にほぐれる","concept":"頸椎と体幹・骨盤の連動を解説。デスクワーカーへのリーチ最大化","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["首こり","連動","デスクワーカー"]},{"id":"A-7","series":"A","number":7,"title":"膝が痛い人の8割は膝を酷使している——本当の原因は上と下にある","concept":"股関節・足首との連動不足が膝に集中荷重をかけるメカニズム","host":"豊田","status":"planned","isPriority":false,"tags":["膝痛","連動","股関節"]},{"id":"A-8","series":"A","number":8,"title":"「正しい姿勢」はあなたの体タイプによって違う——画一的な姿勢論への反論","concept":"身体個性学の観点から「全員同じ姿勢矯正」に問いを投げる","host":"吉田","status":"planned","isPriority":false,"tags":["姿勢","体タイプ","逆説"]},{"id":"A-9","series":"A","number":9,"title":"呼吸と体タイプの関係——深呼吸が苦手な人は「タイプが合っていない」だけだった","concept":"体タイプによって呼吸の深まりやすい方向が違う","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["呼吸","体タイプ","新切り口"]},{"id":"A-10","series":"A","number":10,"title":"【総集編】タイプ別「体の解放マップ」——全10タイプ完全攻略","concept":"10タイプ別に「ここを緩めると全身が動く」ポイントを網羅するまとめ動画","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["総集編","体タイプ","まとめ"]},{"id":"B-1","series":"B","number":1,"title":"ジャンプ力は脚力じゃなかった——股関節の「抜き」が跳躍を変える","concept":"地面反力を最大化するのは筋力ではなく股関節の「抜き」と体タイプ別の使い方","host":"豊田+吉田","status":"planned","isPriority":false,"tags":["ジャンプ","股関節","バレー","バスケ"]},{"id":"B-2","series":"B","number":2,"title":"スイングスピードが上がらないのは筋力不足じゃない——回旋タイプの体癖を解放する","concept":"回旋力は体タイプによって発生源が異なる。吉田さんのテニス経験が直接生きる","host":"吉田","status":"planned","isPriority":false,"tags":["スイング","テニス","野球","ゴルフ"]},{"id":"B-3","series":"B","number":3,"title":"速く走りたいなら力を抜け——トップ選手が共通してたどり着く「脱力走法」","concept":"推進力は筋緊張ではなく「体の抜き」から生まれる。体タイプ別の最適ストライド","host":"豊田+吉田","status":"planned","isPriority":false,"tags":["走り","脱力","陸上","サッカー"]},{"id":"B-4","series":"B","number":4,"title":"体幹トレーニングをやめたら体幹が安定した話——豊田玲子の実体験","concept":"「固める体幹」から「反応する体幹」へ。過剰な体幹強化が逆効果になるメカニズム","host":"豊田","status":"planned","isPriority":false,"tags":["体幹","実体験","逆説"]},{"id":"B-5","series":"B","number":5,"title":"ケガが多いアスリートに共通する「体のくせ」——体タイプ×スポーツ障害の関係","concept":"ケガが集中するポイントは体タイプによって予測できる。予防の新視点","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["ケガ予防","体タイプ","スポーツ障害"]},{"id":"B-6","series":"B","number":6,"title":"柔軟性の高い選手がなぜケガをするのか——「緩い」と「緩める」は別物だった","concept":"過柔軟性と関節不安定性の問題。可動域だけでなく「使える柔軟性」の重要性","host":"豊田","status":"planned","isPriority":false,"tags":["柔軟性","ケガ","体操","水泳"]},{"id":"B-7","series":"B","number":7,"title":"投球スピードを上げたい投手へ——肩を使わずに速く投げる体タイプ別メカニズム","concept":"肩・肘への負担を減らしながらスピードを上げる体全体の連動を解説","host":"吉田","status":"planned","isPriority":false,"tags":["投球","野球","肩肘","連動"]},{"id":"B-8","series":"B","number":8,"title":"なぜ同じ練習量でも差がつくのか——体タイプが決める「伸びやすい練習」","concept":"個人差の正体は才能ではなく体タイプ。コーチ・指導者向けに強く訴求","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["指導者向け","コーチング","個人差"]},{"id":"C-1","series":"C","number":1,"title":"デスクワークで首が痛い人へ——「首こり」は首の問題ではない","concept":"頸椎の動きは骨盤・体幹と連動している。机に向かう体タイプ別の姿勢の罠","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["首こり","デスクワーク","姿勢"]},{"id":"C-2","series":"C","number":2,"title":"「疲れが取れない」は睡眠じゃなく体の「緊張」の問題だった","concept":"筋緊張が抜けないと睡眠をとっても回復しない。タイプ別の緊張解放法","host":"吉田","status":"planned","isPriority":false,"tags":["疲れ","睡眠","緊張解放"]},{"id":"C-3","series":"C","number":3,"title":"産後・更年期の体の変化——骨盤と体タイプの関係を正しく知る","concept":"骨盤の動き方はタイプで異なる。産後ケアや更年期の体変化を個性として捉える視点","host":"豊田","status":"planned","isPriority":false,"tags":["産後","更年期","骨盤","女性向け"]},{"id":"C-4","series":"C","number":4,"title":"歩くと疲れる人と疲れない人——たった1つ「使い方」の違い","concept":"疲れる歩き方は体タイプに合っていない歩き方。日常動作の最適化","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["歩き方","疲れ","日常動作"]},{"id":"C-5","series":"C","number":5,"title":"冷え性は「体を温める」と悪化する——血行不良と筋緊張の本当の関係","concept":"筋緊張が末梢血流を下げていることを解説。緩めることで体が温まる逆説","host":"豊田","status":"planned","isPriority":false,"tags":["冷え性","血行","緩める","女性向け"]},{"id":"C-6","series":"C","number":6,"title":"「姿勢が悪い」と言われ続けた人へ——その姿勢があなたの「個性」かもしれない","concept":"姿勢は矯正するものではなく、体タイプに合った自然な状態があるという考え方","host":"吉田","status":"planned","isPriority":false,"tags":["姿勢","体タイプ","個性"]},{"id":"C-7","series":"C","number":7,"title":"40代から体が硬くなるのは「老化」じゃなかった——筋緊張の蓄積と解放の科学","concept":"加齢による柔軟性低下は避けられないものではなく、日常的な緊張蓄積が原因","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["40代","老化","柔軟性","緊張蓄積"]},{"id":"C-8","series":"C","number":8,"title":"眠れない夜に——自律神経と体タイプの知られざる関係","concept":"体タイプによって自律神経の乱れやすいパターンが違う。夜のリセット法を解説","host":"吉田","status":"planned","isPriority":false,"tags":["睡眠","自律神経","体タイプ"]},{"id":"D-1","series":"D","number":1,"title":"「体のくせ」には100年の研究がある——野口整体と体癖論の世界","concept":"野口晴哉という人物・整体観・体癖論の概要を一般向けに紹介","host":"吉田","status":"planned","isPriority":false,"tags":["野口整体","体癖","理論背景"]},{"id":"D-2","series":"D","number":2,"title":"体癖論から身体個性学へ——吉田雅人が理論を進化させた理由","concept":"吉田さん自身の経験（テニス×整体の出会いと壁）から「なぜ体癖論では足りなかったか」を語る","host":"吉田","status":"planned","isPriority":false,"tags":["身体個性学","体癖","理論進化","吉田の原点"]},{"id":"D-3","series":"D","number":3,"title":"あなたの体、何タイプ？10タイプ完全解説","concept":"身体個性学の10タイプを全公開。視聴者が自分のタイプを見つけられる参加型コンテンツ","host":"吉田","status":"planned","isPriority":false,"tags":["10タイプ","診断","参加型"]},{"id":"D-4","series":"D","number":4,"title":"同じストレッチでも「体タイプ」で効果がまったく違う理由","concept":"一般的なストレッチ動画との差別化。10タイプそれぞれに合う・合わない動きがあることを実演","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["ストレッチ","体タイプ","実演"]},{"id":"D-5","series":"D","number":5,"title":"「正しいフォーム」は存在しない——個性を前提にした体の使い方論","concept":"スポーツ・トレーニング界への問いかけ。視聴者の常識を覆す逆説タイトルでバズを狙う","host":"吉田","status":"planned","isPriority":false,"tags":["フォーム否定","逆説","バズ狙い"]},{"id":"D-6","series":"D","number":6,"title":"吉田×豊田 対談：2人はなぜ同じ結論にたどり着いたのか","concept":"整体×スポーツ科学というまったく異なるルートを経た2人が「緩める」で一致した必然を語る","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["対談","2人の合流","チャンネルコンセプト"]},{"id":"D-7","series":"D","number":7,"title":"西洋医学・東洋医学・身体個性学——体を見る3つの目の使い分け","concept":"既存の医学・治療との関係性を整理。このチャンネルが代替医療でも筋トレでもない理由を明確に示す","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["医学との関係","ポジショニング","信頼構築"]},{"id":"E-1","series":"E","number":1,"title":"元トップアスリート2人が本音で話す「筋トレ、実はやりすぎた」","concept":"豊田さんの転換体験×吉田さんの整体知見。「後悔している練習」という共感性の高い告白形式","host":"吉田+豊田","status":"planned","isPriority":true,"tags":["本音","筋トレ","バズ","共感"]},{"id":"E-2","series":"E","number":2,"title":"「あなたの体タイプ、当てます」——豊田玲子の体を診断してみた","concept":"吉田さんが豊田さんをその場で診断するリアルデモ。診断の精度と面白さを実証する","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["診断デモ","エンタメ","驚き"]},{"id":"E-3","series":"E","number":3,"title":"気持ちいい体の使い方って何？——2人が考える「理想の動き」とは","concept":"チャンネルのコンセプト動画。視聴者が「このチャンネルが何者か」を理解する重要コンテンツ","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["コンセプト","ブランド構築"]},{"id":"E-4","series":"E","number":4,"title":"視聴者の体のお悩みに2人が同時に答えたら、まったく違う答えが出た","concept":"Q&A形式で2人の視点の違いと共通点を見せる。整体目線vsアスリート目線の面白さ","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["Q&A","2視点","参加型"]},{"id":"E-5","series":"E","number":5,"title":"【密着】吉田雅人が豊田玲子のトレーニングを「体タイプ診断」で最適化した結果","concept":"ドキュメンタリー形式。変化を可視化することで理論の実証性を高める","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["密着","ドキュメンタリー","実証"]},{"id":"E-6","series":"E","number":6,"title":"「こんなに楽に動けるの？」——体タイプ別ウォームアップ比較実験","concept":"同じ競技の人が異なる体タイプのウォームアップを試す実験動画","host":"吉田+豊田","status":"planned","isPriority":false,"tags":["比較実験","ウォームアップ","驚き"]}];
+
+const EMBEDDED_SERIES = [{"id":"A","title":"看板シリーズ「体タイプ診断 × 部位別解放」","priority":5,"description":"チャンネルの柱。身体個性学×豊田式「緩める・広げる」メソッドを掛け合わせ、検索ボリュームが高い部位名キーワードで集客しながら他にない切り口で差別化。","strategy":"高検索ワード×完全独自の切り口×2人の知見が最大化","color":"#1B4F72","episodeCount":10},{"id":"B","title":"アスリートパフォーマンスシリーズ","priority":4,"description":"2人がともにトップアスリート経験者という事実が最も生きるシリーズ。体タイプ×競技という掛け合わせは他チャンネルに存在しない完全な独自領域。","strategy":"スポーツ関係者・指導者という質の高い視聴者層の獲得","color":"#1A5276","episodeCount":8},{"id":"C","title":"一般向け日常不調シリーズ","priority":4,"description":"最も検索ボリュームが大きく、チャンネル初期の再生数獲得に直結。「体タイプ」という概念に初めて触れる一般視聴者の入口として機能。","strategy":"新規視聴者の流入量最大化。再生数の絶対数を確保","color":"#145A32","episodeCount":8},{"id":"D","title":"理論系譜シリーズ「身体個性学の世界」","priority":3,"description":"野口整体・体癖論から身体個性学への進化を丁寧に語るシリーズ。再生数より「チャンネルの知的信頼性・権威性」を高めることが主目的。","strategy":"コアファン育成。書籍・有料コンテンツへの布石","color":"#6E2F04","episodeCount":7},{"id":"E","title":"対談・検証バズシリーズ","priority":3,"description":"2人の対話・検証・本音トークを通じてチャンネルの人格を視聴者に伝えるシリーズ。既存視聴者のエンゲージメント向上・SNS拡散を担う。","strategy":"既存視聴者の維持とSNS拡散。登録後の離脱防止","color":"#4A235A","episodeCount":6}];
+
+let allEpisodes = [];
+let allSeries = [];
+
+// ===== TOAST =====
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `show ${type}`;
+  setTimeout(() => { t.className = ''; }, 3500);
+}
+
+// ===== REFRESH =====
+async function refreshContent() {
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.textContent = '生成中…';
+  try {
+    const res = await fetch('/api/refresh', { method: 'POST' });
+    const data = await res.json();
+    if (res.status === 429) { showToast(data.message, 'error'); return; }
+    if (!res.ok) throw new Error(data.error || '不明なエラー');
+    showToast(`✅ 新企画「${data.episode.title.substring(0, 20)}…」を追加しました`, 'success');
+    setTimeout(() => location.reload(), 1500);
+  } catch(e) {
+    showToast('❌ ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '＋ 企画を追加';
+  }
+}
+
+// ===== INIT =====
+async function init() {
+  allEpisodes = EMBEDDED_EPISODES;
+  allSeries = EMBEDDED_SERIES;
+
+// ===== TAB SWITCH =====
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== STATS =====
+function updateStats() {
+  const statuses = {planned:0, recording:0, published:0};
+  allEpisodes.forEach(e => {
+    if (statuses[e.status] !== undefined) statuses[e.status]++;
+  });
+  document.getElementById('plannedCount').textContent = statuses.planned;
+  document.getElementById('recordingCount').textContent = statuses.recording;
+  document.getElementById('publishedCount').textContent = statuses.published;
+}
+
+// ===== SERIES OVERVIEW =====
+function renderSeriesOverview() {
+  const container = document.getElementById('seriesOverview');
+  container.innerHTML = allSeries.map(s => {
+    const eps = allEpisodes.filter(e => e.series === s.id);
+    const stars = '★'.repeat(s.priority) + '☆'.repeat(5 - s.priority);
+    return `
+      <div class="card" style="cursor:pointer" onclick="switchTab('series');document.querySelectorAll('.nav-btn')[1].classList.add('active');document.querySelectorAll('.nav-btn')[0].classList.remove('active');switchSeriesTab('${s.id}')">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px">
+              <span style="background:${s.color};color:white;padding:2px 10px;border-radius:20px;font-size:12px;margin-right:8px">シリーズ${s.id}</span>
+              ${s.title}
+            </div>
+            <div style="font-size:12px;color:var(--gray);max-width:600px;line-height:1.5">${s.description}</div>
+          </div>
+          <div style="text-align:center;min-width:80px">
+            <div style="font-size:22px;font-weight:800;color:${s.color}">${eps.length}</div>
+            <div style="font-size:11px;color:var(--gray)">本</div>
+            <div style="font-size:14px;color:${s.color};margin-top:2px">${stars}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== SERIES TABS =====
+function renderSeriesTabs() {
+  const container = document.getElementById('seriesTabs');
+  container.innerHTML = allSeries.map((s, i) => `
+    <button class="series-tab-btn ${i === 0 ? 'active' : ''}" onclick="switchSeriesTab('${s.id}')" id="stab-${s.id}">
+      シリーズ${s.id}
+    </button>
+  `).join('');
+}
+
+function switchSeriesTab(id) {
+  document.querySelectorAll('.series-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.series-detail').forEach(d => d.classList.remove('active'));
+  const btn = document.getElementById('stab-' + id);
+  if (btn) btn.classList.add('active');
+  const detail = document.getElementById('sdetail-' + id);
+  if (detail) detail.classList.add('active');
+}
+
+// ===== SERIES CONTENT =====
+function renderSeriesContent() {
+  const container = document.getElementById('seriesContent');
+  container.innerHTML = allSeries.map((s, i) => {
+    const eps = allEpisodes.filter(e => e.series === s.id);
+    const stars = '★'.repeat(s.priority) + '☆'.repeat(5 - s.priority);
+    return `
+      <div class="series-detail ${i === 0 ? 'active' : ''}" id="sdetail-${s.id}">
+        <div class="series-header" style="background:linear-gradient(135deg,${s.color},${s.color}CC)">
+          <div>
+            <div class="series-header-title">シリーズ${s.id} — ${s.title}</div>
+            <div class="series-header-desc">${s.description}</div>
+            <div style="margin-top:8px;font-size:18px;letter-spacing:2px">${stars}</div>
+          </div>
+          <div class="series-header-strategy">
+            <strong>戦略的意図</strong>
+            ${s.strategy}
+          </div>
+        </div>
+        <div class="episode-list">
+          ${eps.map(ep => renderEpisodeCard(ep)).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderEpisodeCard(ep) {
+  const statusLabels = { planned:'企画中', recording:'撮影済', published:'公開済' };
+  const tags = ep.tags ? ep.tags.map(t => `<span class="ep-tag">${t}</span>`).join('') : '';
+  const priorityBadge = ep.isPriority ? '<span class="badge-first">初動推奨</span>' : '';
+  return `
+    <div class="episode-card ${ep.isPriority ? 'priority-ep' : ''}" id="ep-${ep.id}">
+      <div class="ep-num">${ep.series}-${ep.number}</div>
+      <div class="ep-body">
+        <div class="ep-title">${ep.title}${priorityBadge}</div>
+        <div class="ep-concept">${ep.concept}</div>
+        <div class="ep-meta">
+          <span class="ep-host">${ep.host}</span>
+          <button class="ep-status ${ep.status}" onclick="cycleStatus('${ep.id}', event)">${statusLabels[ep.status]}</button>
+          ${tags}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== STATUS CYCLE =====
+function cycleStatus(id, e) {
+  e.stopPropagation();
+  const ep = allEpisodes.find(ep => ep.id === id);
+  if (!ep) return;
+  const cycle = ['planned','recording','published'];
+  ep.status = cycle[(cycle.indexOf(ep.status) + 1) % cycle.length];
+  const labels = { planned:'企画中', recording:'撮影済', published:'公開済' };
+  const btn = e.target;
+  btn.className = 'ep-status ' + ep.status;
+  btn.textContent = labels[ep.status];
+  updateStats();
+}
+
+// ===== SCRIPT GENERATOR =====
+function updateScriptEpisodes() {
+  const series = document.getElementById('scriptSeries').value;
+  const sel = document.getElementById('scriptEpisode');
+  sel.innerHTML = '<option value="">エピソードを選択...</option>';
+  if (!series) return;
+  allEpisodes.filter(e => e.series === series).forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e.id;
+    opt.textContent = `${e.series}-${e.number}: ${e.title}`;
+    sel.appendChild(opt);
+  });
+}
+
+function generateScript() {
+  const epId = document.getElementById('scriptEpisode').value;
+  if (!epId) { alert('エピソードを選択してください'); return; }
+  const ep = allEpisodes.find(e => e.id === epId);
+  const audience = document.getElementById('scriptAudience').value || '一般視聴者';
+  const out = document.getElementById('scriptOutput');
+
+  const scripts = buildScript(ep, audience);
+  out.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div style="font-size:16px;font-weight:700;color:var(--navy)">📄 台本構成アウトライン（約30分尺）</div>
+      <div style="font-size:12px;color:var(--gray)">エピソード ${ep.id} / 担当: ${ep.host}</div>
+    </div>
+    ${scripts}
+  `;
+  out.classList.add('visible');
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildScript(ep, audience) {
+  const sections = [
+    {
+      title: '① オープニング（0:00〜2:00）',
+      body: `【問いかけから始める】
+「${audience}のみなさん、こんな経験ありませんか？」
+→ 視聴者の痛点・悩みを具体的に描写（実体験エピソード）
+
+【衝撃の一言】
+「実は、${ep.title.split('——')[0]}なんです」
+
+【自己紹介・信頼構築】
+吉田/豊田の実績をさらっと触れる（元テニスプレイヤー/元ビーチバレー選手）
+
+【動画で得られること宣言】
+「今日この動画を見終わると、○○が変わります」`
+    },
+    {
+      title: '② 問題提起（2:00〜7:00）',
+      body: `【一般常識を提示する】
+「多くの人がこう信じていますよね」→ 従来の常識を丁寧に紹介
+
+【なぜそれが間違いなのか】
+${ep.concept}
+
+【体タイプ×身体個性学の視点を導入】
+「でも、野口整体の体癖論から発展した身体個性学では…」
+→ 10タイプという考え方を簡単に触れる
+
+【視聴者への問いかけ】
+「あなたは自分の体タイプを知っていますか？」`
+    },
+    {
+      title: '③ 理論解説（7:00〜16:00）',
+      body: `【吉田の視点】
+体タイプ別のメカニズムを解説
+→ 10タイプのどの型が今回のテーマに関わるか
+→ 体の連動・体壁・体癖の観点から
+
+【豊田の視点（あれば）】
+アスリートとしての実体験
+→「ガチガチに鍛えた時期」と「緩めに転換した後」の体感の違い
+
+【実演・デモ】
+ビフォーアフターで「気持ちいい動き」と「気持ちよくない動き」を比較
+→「これがわかりますか？気持ちいいかどうか、体が教えてくれます」`
+    },
+    {
+      title: '④ 実践ガイド（16:00〜24:00）',
+      body: `【まず自分のタイプを確認】
+簡単なセルフチェック方法を紹介（どこが硬い・どこが動かない）
+
+【タイプ別の「緩め方」】
+自分のタイプに合ったアプローチ3ステップ
+・ステップ1: 意識する場所を確認
+・ステップ2: 緩めるアクション（タイプ別）
+・ステップ3: 「気持ちいい」感覚を確認する
+
+【やってはいけないこと】
+自分のタイプに合わないNG動作を明示
+→「これをやると逆効果です」`
+    },
+    {
+      title: '⑤ まとめ・クロージング（24:00〜30:00）',
+      body: `【今日のポイント整理（3点）】
+1. ${ep.concept.split('。')[0]}
+2. 体タイプによってアプローチは異なる
+3. 「気持ちいい」を指標にすれば体が教えてくれる
+
+【次回予告・導線】
+「次の動画では○○をさらに掘り下げます」
+→ チャンネル登録・通知ボタンへの誘導
+
+【コメント誘導】
+「あなたの体タイプを予想して、コメントに書いてください！」
+→ 視聴者参加でエンゲージメント最大化
+
+【登録呼びかけ】
+「気持ちいいを科学するNBWチャンネル、ぜひ登録をよろしくお願いします」`
+    }
+  ];
+
+  return sections.map(s => `
+    <div class="script-section">
+      <div class="script-section-title">${s.title}</div>
+      <div class="script-block">${s.body}</div>
+    </div>
+  `).join('');
+}
+
+// ===== SCROLL TOP =====
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+});
+
+init();
+</script>
+</body>
+</html>
