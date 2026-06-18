@@ -1,275 +1,755 @@
 [
   {
-    "id": "A-1", "series": "A", "number": 1,
+    "id": "A-1",
+    "series": "A",
+    "number": 1,
     "title": "あなたの体、何タイプ？「身体個性」診断でわかる体の動かし方",
     "concept": "10タイプ診断のデモ＆自己診断法を公開。入口動画として全シリーズへの導線をつくる",
-    "host": "吉田", "status": "planned", "isPriority": true,
-    "tags": ["診断", "体タイプ", "入口動画"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": true,
+    "tags": [
+      "診断",
+      "体タイプ",
+      "入口動画"
+    ]
   },
   {
-    "id": "A-2", "series": "A", "number": 2,
+    "id": "A-2",
+    "series": "A",
+    "number": 2,
     "title": "「肩こりの人」は肩を揉んではいけない——体タイプ別・本当の原因",
     "concept": "肩こりの根本は体全体の連動パターン。タイプ別に原因が異なることを解説",
-    "host": "吉田+豊田", "status": "planned", "isPriority": true,
-    "tags": ["肩こり", "体タイプ", "逆説タイトル"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": true,
+    "tags": [
+      "肩こり",
+      "体タイプ",
+      "逆説タイトル"
+    ]
   },
   {
-    "id": "A-3", "series": "A", "number": 3,
+    "id": "A-3",
+    "series": "A",
+    "number": 3,
     "title": "腰痛持ちの9割がやっているストレッチの間違い",
     "concept": "体タイプと可動域の関係。合わないストレッチが腰痛を長引かせるメカニズム",
-    "host": "豊田+吉田", "status": "planned", "isPriority": false,
-    "tags": ["腰痛", "ストレッチ", "体タイプ"]
+    "host": "豊田+吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "腰痛",
+      "ストレッチ",
+      "体タイプ"
+    ]
   },
   {
-    "id": "A-4", "series": "A", "number": 4,
+    "id": "A-4",
+    "series": "A",
+    "number": 4,
     "title": "骨盤が歪む人と歪まない人——体タイプが決める骨盤の動き",
     "concept": "骨盤の動き方はタイプによって根本的に異なる。矯正前に知るべきこと",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["骨盤", "歪み", "体タイプ"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "骨盤",
+      "歪み",
+      "体タイプ"
+    ]
   },
   {
-    "id": "A-5", "series": "A", "number": 5,
+    "id": "A-5",
+    "series": "A",
+    "number": 5,
     "title": "股関節が硬い人は「股関節」を鍛えていない人——緩めることの科学",
     "concept": "硬さの原因は筋力不足ではなく過緊張。豊田さんの体験談を軸に展開",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["股関節", "柔軟性", "緩める"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "股関節",
+      "柔軟性",
+      "緩める"
+    ]
   },
   {
-    "id": "A-6", "series": "A", "number": 6,
+    "id": "A-6",
+    "series": "A",
+    "number": 6,
     "title": "首こりは首の問題ではない——体全体の連動を知れば首は自然にほぐれる",
     "concept": "頸椎と体幹・骨盤の連動を解説。デスクワーカーへのリーチ最大化",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["首こり", "連動", "デスクワーカー"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "首こり",
+      "連動",
+      "デスクワーカー"
+    ]
   },
   {
-    "id": "A-7", "series": "A", "number": 7,
+    "id": "A-7",
+    "series": "A",
+    "number": 7,
     "title": "膝が痛い人の8割は膝を酷使している——本当の原因は上と下にある",
     "concept": "股関節・足首との連動不足が膝に集中荷重をかけるメカニズム",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["膝痛", "連動", "股関節"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "膝痛",
+      "連動",
+      "股関節"
+    ]
   },
   {
-    "id": "A-8", "series": "A", "number": 8,
+    "id": "A-8",
+    "series": "A",
+    "number": 8,
     "title": "「正しい姿勢」はあなたの体タイプによって違う——画一的な姿勢論への反論",
     "concept": "身体個性学の観点から「全員同じ姿勢矯正」に問いを投げる",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["姿勢", "体タイプ", "逆説"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "姿勢",
+      "体タイプ",
+      "逆説"
+    ]
   },
   {
-    "id": "A-9", "series": "A", "number": 9,
+    "id": "A-9",
+    "series": "A",
+    "number": 9,
     "title": "呼吸と体タイプの関係——深呼吸が苦手な人は「タイプが合っていない」だけだった",
     "concept": "体タイプによって呼吸の深まりやすい方向が違う",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["呼吸", "体タイプ", "新切り口"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "呼吸",
+      "体タイプ",
+      "新切り口"
+    ]
   },
   {
-    "id": "A-10", "series": "A", "number": 10,
+    "id": "A-10",
+    "series": "A",
+    "number": 10,
     "title": "【総集編】タイプ別「体の解放マップ」——全10タイプ完全攻略",
     "concept": "10タイプ別に「ここを緩めると全身が動く」ポイントを網羅するまとめ動画",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["総集編", "体タイプ", "まとめ"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "総集編",
+      "体タイプ",
+      "まとめ"
+    ]
   },
   {
-    "id": "B-1", "series": "B", "number": 1,
+    "id": "B-1",
+    "series": "B",
+    "number": 1,
     "title": "ジャンプ力は脚力じゃなかった——股関節の「抜き」が跳躍を変える",
     "concept": "地面反力を最大化するのは筋力ではなく股関節の「抜き」と体タイプ別の使い方",
-    "host": "豊田+吉田", "status": "planned", "isPriority": false,
-    "tags": ["ジャンプ", "股関節", "バレー", "バスケ"]
+    "host": "豊田+吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "ジャンプ",
+      "股関節",
+      "バレー",
+      "バスケ"
+    ]
   },
   {
-    "id": "B-2", "series": "B", "number": 2,
+    "id": "B-2",
+    "series": "B",
+    "number": 2,
     "title": "スイングスピードが上がらないのは筋力不足じゃない——回旋タイプの体癖を解放する",
     "concept": "回旋力は体タイプによって発生源が異なる。吉田さんのテニス経験が直接生きる",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["スイング", "テニス", "野球", "ゴルフ"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "スイング",
+      "テニス",
+      "野球",
+      "ゴルフ"
+    ]
   },
   {
-    "id": "B-3", "series": "B", "number": 3,
+    "id": "B-3",
+    "series": "B",
+    "number": 3,
     "title": "速く走りたいなら力を抜け——トップ選手が共通してたどり着く「脱力走法」",
     "concept": "推進力は筋緊張ではなく「体の抜き」から生まれる。体タイプ別の最適ストライド",
-    "host": "豊田+吉田", "status": "planned", "isPriority": false,
-    "tags": ["走り", "脱力", "陸上", "サッカー"]
+    "host": "豊田+吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "走り",
+      "脱力",
+      "陸上",
+      "サッカー"
+    ]
   },
   {
-    "id": "B-4", "series": "B", "number": 4,
+    "id": "B-4",
+    "series": "B",
+    "number": 4,
     "title": "体幹トレーニングをやめたら体幹が安定した話——豊田玲子の実体験",
     "concept": "「固める体幹」から「反応する体幹」へ。過剰な体幹強化が逆効果になるメカニズム",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["体幹", "実体験", "逆説"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "体幹",
+      "実体験",
+      "逆説"
+    ]
   },
   {
-    "id": "B-5", "series": "B", "number": 5,
+    "id": "B-5",
+    "series": "B",
+    "number": 5,
     "title": "ケガが多いアスリートに共通する「体のくせ」——体タイプ×スポーツ障害の関係",
     "concept": "ケガが集中するポイントは体タイプによって予測できる。予防の新視点",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["ケガ予防", "体タイプ", "スポーツ障害"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "ケガ予防",
+      "体タイプ",
+      "スポーツ障害"
+    ]
   },
   {
-    "id": "B-6", "series": "B", "number": 6,
+    "id": "B-6",
+    "series": "B",
+    "number": 6,
     "title": "柔軟性の高い選手がなぜケガをするのか——「緩い」と「緩める」は別物だった",
     "concept": "過柔軟性と関節不安定性の問題。可動域だけでなく「使える柔軟性」の重要性",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["柔軟性", "ケガ", "体操", "水泳"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "柔軟性",
+      "ケガ",
+      "体操",
+      "水泳"
+    ]
   },
   {
-    "id": "B-7", "series": "B", "number": 7,
+    "id": "B-7",
+    "series": "B",
+    "number": 7,
     "title": "投球スピードを上げたい投手へ——肩を使わずに速く投げる体タイプ別メカニズム",
     "concept": "肩・肘への負担を減らしながらスピードを上げる体全体の連動を解説",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["投球", "野球", "肩肘", "連動"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "投球",
+      "野球",
+      "肩肘",
+      "連動"
+    ]
   },
   {
-    "id": "B-8", "series": "B", "number": 8,
+    "id": "B-8",
+    "series": "B",
+    "number": 8,
     "title": "なぜ同じ練習量でも差がつくのか——体タイプが決める「伸びやすい練習」",
     "concept": "個人差の正体は才能ではなく体タイプ。コーチ・指導者向けに強く訴求",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["指導者向け", "コーチング", "個人差"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "指導者向け",
+      "コーチング",
+      "個人差"
+    ]
   },
   {
-    "id": "C-1", "series": "C", "number": 1,
+    "id": "C-1",
+    "series": "C",
+    "number": 1,
     "title": "デスクワークで首が痛い人へ——「首こり」は首の問題ではない",
     "concept": "頸椎の動きは骨盤・体幹と連動している。机に向かう体タイプ別の姿勢の罠",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["首こり", "デスクワーク", "姿勢"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "首こり",
+      "デスクワーク",
+      "姿勢"
+    ]
   },
   {
-    "id": "C-2", "series": "C", "number": 2,
+    "id": "C-2",
+    "series": "C",
+    "number": 2,
     "title": "「疲れが取れない」は睡眠じゃなく体の「緊張」の問題だった",
     "concept": "筋緊張が抜けないと睡眠をとっても回復しない。タイプ別の緊張解放法",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["疲れ", "睡眠", "緊張解放"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "疲れ",
+      "睡眠",
+      "緊張解放"
+    ]
   },
   {
-    "id": "C-3", "series": "C", "number": 3,
+    "id": "C-3",
+    "series": "C",
+    "number": 3,
     "title": "産後・更年期の体の変化——骨盤と体タイプの関係を正しく知る",
     "concept": "骨盤の動き方はタイプで異なる。産後ケアや更年期の体変化を個性として捉える視点",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["産後", "更年期", "骨盤", "女性向け"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "産後",
+      "更年期",
+      "骨盤",
+      "女性向け"
+    ]
   },
   {
-    "id": "C-4", "series": "C", "number": 4,
+    "id": "C-4",
+    "series": "C",
+    "number": 4,
     "title": "歩くと疲れる人と疲れない人——たった1つ「使い方」の違い",
     "concept": "疲れる歩き方は体タイプに合っていない歩き方。日常動作の最適化",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["歩き方", "疲れ", "日常動作"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "歩き方",
+      "疲れ",
+      "日常動作"
+    ]
   },
   {
-    "id": "C-5", "series": "C", "number": 5,
+    "id": "C-5",
+    "series": "C",
+    "number": 5,
     "title": "冷え性は「体を温める」と悪化する——血行不良と筋緊張の本当の関係",
     "concept": "筋緊張が末梢血流を下げていることを解説。緩めることで体が温まる逆説",
-    "host": "豊田", "status": "planned", "isPriority": false,
-    "tags": ["冷え性", "血行", "緩める", "女性向け"]
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "冷え性",
+      "血行",
+      "緩める",
+      "女性向け"
+    ]
   },
   {
-    "id": "C-6", "series": "C", "number": 6,
+    "id": "C-6",
+    "series": "C",
+    "number": 6,
     "title": "「姿勢が悪い」と言われ続けた人へ——その姿勢があなたの「個性」かもしれない",
     "concept": "姿勢は矯正するものではなく、体タイプに合った自然な状態があるという考え方",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["姿勢", "体タイプ", "個性"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "姿勢",
+      "体タイプ",
+      "個性"
+    ]
   },
   {
-    "id": "C-7", "series": "C", "number": 7,
+    "id": "C-7",
+    "series": "C",
+    "number": 7,
     "title": "40代から体が硬くなるのは「老化」じゃなかった——筋緊張の蓄積と解放の科学",
     "concept": "加齢による柔軟性低下は避けられないものではなく、日常的な緊張蓄積が原因",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["40代", "老化", "柔軟性", "緊張蓄積"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "40代",
+      "老化",
+      "柔軟性",
+      "緊張蓄積"
+    ]
   },
   {
-    "id": "C-8", "series": "C", "number": 8,
+    "id": "C-8",
+    "series": "C",
+    "number": 8,
     "title": "眠れない夜に——自律神経と体タイプの知られざる関係",
     "concept": "体タイプによって自律神経の乱れやすいパターンが違う。夜のリセット法を解説",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["睡眠", "自律神経", "体タイプ"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "睡眠",
+      "自律神経",
+      "体タイプ"
+    ]
   },
   {
-    "id": "D-1", "series": "D", "number": 1,
+    "id": "D-1",
+    "series": "D",
+    "number": 1,
     "title": "「体のくせ」には100年の研究がある——野口整体と体癖論の世界",
     "concept": "野口晴哉という人物・整体観・体癖論の概要を一般向けに紹介。整体＝骨をボキボキではないことを伝える",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["野口整体", "体癖", "理論背景"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "野口整体",
+      "体癖",
+      "理論背景"
+    ]
   },
   {
-    "id": "D-2", "series": "D", "number": 2,
+    "id": "D-2",
+    "series": "D",
+    "number": 2,
     "title": "体癖論から身体個性学へ——吉田雅人が理論を進化させた理由",
     "concept": "吉田さん自身の経験（テニス×整体の出会いと壁）から「なぜ体癖論では足りなかったか」を語る",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["身体個性学", "体癖", "理論進化", "吉田の原点"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "身体個性学",
+      "体癖",
+      "理論進化",
+      "吉田の原点"
+    ]
   },
   {
-    "id": "D-3", "series": "D", "number": 3,
+    "id": "D-3",
+    "series": "D",
+    "number": 3,
     "title": "あなたの体、何タイプ？10タイプ完全解説",
     "concept": "身体個性学の10タイプを全公開。視聴者が自分のタイプを見つけられる参加型コンテンツ",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["10タイプ", "診断", "参加型"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "10タイプ",
+      "診断",
+      "参加型"
+    ]
   },
   {
-    "id": "D-4", "series": "D", "number": 4,
+    "id": "D-4",
+    "series": "D",
+    "number": 4,
     "title": "同じストレッチでも「体タイプ」で効果がまったく違う理由",
     "concept": "一般的なストレッチ動画との差別化。10タイプそれぞれに合う・合わない動きがあることを実演",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["ストレッチ", "体タイプ", "実演"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "ストレッチ",
+      "体タイプ",
+      "実演"
+    ]
   },
   {
-    "id": "D-5", "series": "D", "number": 5,
+    "id": "D-5",
+    "series": "D",
+    "number": 5,
     "title": "「正しいフォーム」は存在しない——個性を前提にした体の使い方論",
     "concept": "スポーツ・トレーニング界への問いかけ。視聴者の常識を覆す逆説タイトルでバズを狙う",
-    "host": "吉田", "status": "planned", "isPriority": false,
-    "tags": ["フォーム否定", "逆説", "バズ狙い"]
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "フォーム否定",
+      "逆説",
+      "バズ狙い"
+    ]
   },
   {
-    "id": "D-6", "series": "D", "number": 6,
+    "id": "D-6",
+    "series": "D",
+    "number": 6,
     "title": "吉田×豊田 対談：2人はなぜ同じ結論にたどり着いたのか",
     "concept": "整体×スポーツ科学というまったく異なるルートを経た2人が「緩める」で一致した必然を語る",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["対談", "2人の合流", "チャンネルコンセプト"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "対談",
+      "2人の合流",
+      "チャンネルコンセプト"
+    ]
   },
   {
-    "id": "D-7", "series": "D", "number": 7,
+    "id": "D-7",
+    "series": "D",
+    "number": 7,
     "title": "西洋医学・東洋医学・身体個性学——体を見る3つの目の使い分け",
     "concept": "既存の医学・治療との関係性を整理。このチャンネルが代替医療でも筋トレでもない理由を明確に示す",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["医学との関係", "ポジショニング", "信頼構築"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "医学との関係",
+      "ポジショニング",
+      "信頼構築"
+    ]
   },
   {
-    "id": "E-1", "series": "E", "number": 1,
+    "id": "E-1",
+    "series": "E",
+    "number": 1,
     "title": "元トップアスリート2人が本音で話す「筋トレ、実はやりすぎた」",
     "concept": "豊田さんの転換体験×吉田さんの整体知見。「後悔している練習」という共感性の高い告白形式",
-    "host": "吉田+豊田", "status": "planned", "isPriority": true,
-    "tags": ["本音", "筋トレ", "バズ", "共感"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": true,
+    "tags": [
+      "本音",
+      "筋トレ",
+      "バズ",
+      "共感"
+    ]
   },
   {
-    "id": "E-2", "series": "E", "number": 2,
+    "id": "E-2",
+    "series": "E",
+    "number": 2,
     "title": "「あなたの体タイプ、当てます」——豊田玲子の体を診断してみた",
     "concept": "吉田さんが豊田さんをその場で診断するリアルデモ。診断の精度と面白さを実証する",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["診断デモ", "エンタメ", "驚き"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "診断デモ",
+      "エンタメ",
+      "驚き"
+    ]
   },
   {
-    "id": "E-3", "series": "E", "number": 3,
+    "id": "E-3",
+    "series": "E",
+    "number": 3,
     "title": "気持ちいい体の使い方って何？——2人が考える「理想の動き」とは",
     "concept": "チャンネルのコンセプト動画。視聴者が「このチャンネルが何者か」を理解する重要コンテンツ",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["コンセプト", "ブランド構築"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "コンセプト",
+      "ブランド構築"
+    ]
   },
   {
-    "id": "E-4", "series": "E", "number": 4,
+    "id": "E-4",
+    "series": "E",
+    "number": 4,
     "title": "視聴者の体のお悩みに2人が同時に答えたら、まったく違う答えが出た",
     "concept": "Q&A形式で2人の視点の違いと共通点を見せる。整体目線vsアスリート目線の面白さ",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["Q&A", "2視点", "参加型"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "Q&A",
+      "2視点",
+      "参加型"
+    ]
   },
   {
-    "id": "E-5", "series": "E", "number": 5,
+    "id": "E-5",
+    "series": "E",
+    "number": 5,
     "title": "【密着】吉田雅人が豊田玲子のトレーニングを「体タイプ診断」で最適化した結果",
     "concept": "ドキュメンタリー形式。変化を可視化することで理論の実証性を高める",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["密着", "ドキュメンタリー", "実証"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "密着",
+      "ドキュメンタリー",
+      "実証"
+    ]
   },
   {
-    "id": "E-6", "series": "E", "number": 6,
+    "id": "E-6",
+    "series": "E",
+    "number": 6,
     "title": "「こんなに楽に動けるの？」——体タイプ別ウォームアップ比較実験",
     "concept": "同じ競技の人が異なる体タイプのウォームアップを試す実験動画",
-    "host": "吉田+豊田", "status": "planned", "isPriority": false,
-    "tags": ["比較実験", "ウォームアップ", "驚き"]
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "比較実験",
+      "ウォームアップ",
+      "驚き"
+    ]
+  },
+  {
+    "id": "F-1",
+    "series": "F",
+    "number": 1,
+    "title": "「筋膜リリース」をやっても変わらない人が9割な理由——体タイプを無視した筋膜ケアの落とし穴",
+    "concept": "筋膜（ファシア）ブームへの逆説。リリースが効かない人は体タイプに合った方向性でやっていないだけ",
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": true,
+    "tags": [
+      "筋膜",
+      "ファシア",
+      "逆説",
+      "トレンド"
+    ]
+  },
+  {
+    "id": "F-2",
+    "series": "F",
+    "number": 2,
+    "title": "スマホ首は「首」の問題ではない——ストレートネックを体タイプ別に根本解決する",
+    "concept": "スマホ使用による頸椎変化の本当の原因は骨盤・胸椎の代償。体タイプ別の根本アプローチを解説",
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": true,
+    "tags": [
+      "スマホ首",
+      "ストレートネック",
+      "現代病",
+      "トレンド"
+    ]
+  },
+  {
+    "id": "F-3",
+    "series": "F",
+    "number": 3,
+    "title": "「低体温」は筋肉を温めても治らない——体の緊張が体温を下げているメカニズム",
+    "concept": "平熱が低い人の多くは末梢の筋緊張が血流を妨げている。緩めることで体温が上がる逆説",
+    "host": "豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "低体温",
+      "血流",
+      "筋緊張",
+      "女性向け"
+    ]
+  },
+  {
+    "id": "F-4",
+    "series": "F",
+    "number": 4,
+    "title": "ピラティスをやっても体が変わらない人へ——体タイプを無視したピラティスは逆効果",
+    "concept": "ピラティスブームの裏側。全員に同じエクササイズを課すことへの身体個性学からの問いかけ",
+    "host": "豊田+吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "ピラティス",
+      "エクササイズ",
+      "体タイプ",
+      "逆説"
+    ]
+  },
+  {
+    "id": "F-5",
+    "series": "F",
+    "number": 5,
+    "title": "「メンタルが弱い」は気持ちの問題じゃない——体の緊張が感情に与える影響",
+    "concept": "自律神経・筋緊張・感情の連動。体癖論では体のタイプと感情パターンが連動しているという視点",
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "メンタル",
+      "自律神経",
+      "体癖",
+      "感情"
+    ]
+  },
+  {
+    "id": "F-6",
+    "series": "F",
+    "number": 6,
+    "title": "運動嫌いな人は「自分に合う運動を知らない」だけだった——体タイプ別の運動の選び方",
+    "concept": "運動の好き嫌いは体タイプと深く関係している。「気持ちいい」と感じる運動が体タイプに合っている運動",
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "運動嫌い",
+      "体タイプ",
+      "運動選択"
+    ]
+  },
+  {
+    "id": "F-7",
+    "series": "F",
+    "number": 7,
+    "title": "子どもの「姿勢が悪い」は直さなくていい——体タイプで見る子どもの姿勢の個性",
+    "concept": "学校教育の「正しい姿勢」は体タイプの多様性を無視している。子どもの姿勢は「個性」として捉えるべき",
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "子ども",
+      "姿勢",
+      "教育",
+      "体タイプ"
+    ]
+  },
+  {
+    "id": "F-8",
+    "series": "F",
+    "number": 8,
+    "title": "50代からの「縮まない体」——加齢で失われるのは筋力ではなく「弾力」だった",
+    "concept": "加齢とともに失われるのは筋力より「体の弾力・しなやかさ」。緩めることでしなやかさは取り戻せる",
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "50代",
+      "加齢",
+      "弾力",
+      "しなやか"
+    ]
+  },
+  {
+    "id": "F-9",
+    "series": "F",
+    "number": 9,
+    "title": "リモートワーク3年目の「謎の疲れ」——在宅勤務が作る体タイプ別の慢性疲労パターン",
+    "concept": "在宅勤務特有の「動かない・同じ姿勢・画面凝視」が体タイプ別に異なる慢性疲労を生み出すメカニズム",
+    "host": "吉田+豊田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "リモートワーク",
+      "慢性疲労",
+      "デスクワーク",
+      "現代"
+    ]
+  },
+  {
+    "id": "F-10",
+    "series": "F",
+    "number": 10,
+    "title": "「ファスティングで体が軽くなった」の正体——断食中に起きる体タイプ別の変化",
+    "concept": "ファスティング中に体が軽くなるのは脂肪燃焼だけでなく筋緊張の解放も大きい。体タイプ別の反応の違いを解説",
+    "host": "吉田",
+    "status": "planned",
+    "isPriority": false,
+    "tags": [
+      "ファスティング",
+      "断食",
+      "筋緊張",
+      "解放"
+    ]
   }
 ]
