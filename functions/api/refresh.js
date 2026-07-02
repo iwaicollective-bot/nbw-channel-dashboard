@@ -54,20 +54,19 @@ async function ghPut(path, content, sha, message, token) {
 export async function onRequestPost(context) {
   const { env } = context;
   const ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY;
-  const GH_TOKEN = env.GH_TOKEN || GH_TOKEN_FALLBACK;
+  const GH_TOKEN = env.GH_TOKEN;
 
-  if (!ANTHROPIC_API_KEY) {
+  if (!ANTHROPIC_API_KEY || !GH_TOKEN) {
     return new Response(
-      JSON.stringify({ error: 'ANTHROPIC_API_KEY が設定されていません。Cloudflare Pages の環境変数に追加してください。' }),
+      JSON.stringify({ error: 'ANTHROPIC_API_KEY / GH_TOKEN が設定されていません。Cloudflare Pages の環境変数に追加してください。' }),
       { status: 503, headers: { 'Content-Type': 'application/json' } }
     );
   }
 
   try {
-    const [episodesFile, metaFile, htmlFile] = await Promise.all([
+    const [episodesFile, metaFile] = await Promise.all([
       ghGet('episodes.json', GH_TOKEN),
       ghGet('meta.json', GH_TOKEN),
-      ghGet('index.html', GH_TOKEN),
     ]);
 
     const episodes = JSON.parse(episodesFile.text);
@@ -150,18 +149,9 @@ export async function onRequestPost(context) {
       totalEpisodes: newEpisodes.length,
     };
 
-    let newHtml = htmlFile.text;
-    newHtml = newHtml.replace(
-      /const EMBEDDED_EPISODES = \[[\s\S]*?\];/,
-      `const EMBEDDED_EPISODES = ${JSON.stringify(newEpisodes)};`
-    );
-
     const commitMsg = `auto: 新エピソード追加 ${today}`;
-    await Promise.all([
-      ghPut('episodes.json', newEpisodes, episodesFile.sha, commitMsg, GH_TOKEN),
-      ghPut('meta.json', newMeta, metaFile.sha, commitMsg, GH_TOKEN),
-      ghPut('index.html', newHtml, htmlFile.sha, commitMsg, GH_TOKEN),
-    ]);
+    await ghPut('episodes.json', newEpisodes, episodesFile.sha, commitMsg, GH_TOKEN);
+    await ghPut('meta.json', newMeta, metaFile.sha, commitMsg, GH_TOKEN);
 
     return new Response(
       JSON.stringify({ status: 'ok', episode: newEpisode, totalEpisodes: newEpisodes.length }),
