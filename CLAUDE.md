@@ -10,13 +10,18 @@ GitHub リポジトリ: `iwaicollective-bot/nbw-channel-dashboard`
 
 ## デプロイ
 
-Cloudflare Pages に直接 push するだけ。ローカルビルドや npm は不要。
+**git push では本番に反映されない**(Cloudflare Pagesとgitは未連携。2026-07-02に実測で確認)。デプロイは wrangler の直接アップロード方式:
 
 ```bash
-git add -A && git commit -m "変更内容" && git push
+export CLOUDFLARE_API_TOKEN=<トークン>   # 未設定なら ~/.zshrc 等で設定
+python3 deploy.py
 ```
 
-Cloudflare Pages が自動で `functions/` 配下をサーバーレス関数としてデプロイする。
+`deploy.py` が Node.js を /tmp に自動用意し、`wrangler pages deploy` で `functions/` 込みでアップロードする。git push はソース管理・バックアップ用として継続すること。
+
+### 既知の課題
+
+`functions/api/refresh.js`(＋企画を追加ボタン)は GitHub に episodes.json をコミットするが、**本番の静的ファイルは更新されない**(git未連携のため)。ボタンで追加した企画を本番に反映するには `git pull` → `python3 deploy.py` が必要。恒久対応の選択肢: Cloudflare Pages を git 連携に切り替える、またはフロントの loadData() を GitHub raw から取得する方式に変える。
 
 ## ファイル構成
 
